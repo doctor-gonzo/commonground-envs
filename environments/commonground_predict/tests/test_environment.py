@@ -24,6 +24,7 @@ from commonground_predict.environment import (
     BUNDLED_EVAL_PATH,
     BUNDLED_TRAIN_PATH,
     DATA_ENV_VAR,
+    TRAIN_DATA_ENV_VAR,
     CommonGroundPredictTaskset,
     PredictionHarness,
     PredictionTask,
@@ -83,6 +84,74 @@ def test_legacy_env_args_capture_environment_variable_path(monkeypatch: Any) -> 
 
     assert Path(env.env_args["data_path"]) == data_path
     assert len(env.get_eval_dataset()) == 1
+    # The eval override must not leak into the training rows.
+    assert env.env_args["train_data_path"] == str(BUNDLED_TRAIN_PATH)
+    assert len(env.get_dataset()) == 200
+
+    monkeypatch.setenv(TRAIN_DATA_ENV_VAR, str(data_path))
+    env = load_legacy_environment(masked_vote_count=3)
+
+    assert Path(env.env_args["train_data_path"]) == data_path
+    assert len(env.get_dataset()) == 1
+
+    env = load_legacy_environment(
+        masked_vote_count=3, train_data_path=BUNDLED_TRAIN_PATH
+    )
+
+    assert env.env_args["train_data_path"] == str(BUNDLED_TRAIN_PATH)
+    assert len(env.get_dataset()) == 200
+
+
+def test_legacy_eval_does_not_depend_on_train_rows(tmp_path: Path) -> None:
+    env = load_legacy_environment(train_data_path=tmp_path / "missing.jsonl")
+
+    assert len(env.get_eval_dataset()) == 100
+    with pytest.raises(FileNotFoundError):
+        env.get_dataset()
+
+
+def test_legacy_adapter_trains_on_train_split_not_eval_rows() -> None:
+    env = load_legacy_environment()
+    train_prompts = {row["prompt"][0]["content"] for row in env.get_dataset()}
+    eval_prompts = {row["prompt"][0]["content"] for row in env.get_eval_dataset()}
+
+    assert env.env_args["train_data_path"] == str(BUNDLED_TRAIN_PATH)
+    assert len(env.get_dataset()) == 200
+    assert len(env.get_eval_dataset()) == 100
+    assert train_prompts.isdisjoint(eval_prompts)
+
+    train_split_env = load_legacy_environment(split="train")
+
+    assert dataset_rows_bytes(train_split_env.get_eval_dataset()) == dataset_rows_bytes(
+        env.get_dataset()
+    )
+
+
+def test_legacy_load_controls_apply_to_train_and_eval_rows() -> None:
+    env = load_legacy_environment(
+        masked_vote_count=3, min_cluster_count=3, prompt_mode="text-only"
+    )
+
+    for dataset, expected_rows in (
+        (env.get_dataset(), 100),
+        (env.get_eval_dataset(), 48),
+    ):
+        infos = [json.loads(row["info"]) for row in dataset]
+        assert len(infos) == expected_rows
+        assert all(
+            (info["masked_vote_count"], info["cluster_count"], info["prompt_mode"])
+            == (3, 3, "text-only")
+            for info in infos
+        )
+
+    reloaded = load_legacy_environment(**env.env_args)
+
+    assert dataset_rows_bytes(reloaded.get_dataset()) == dataset_rows_bytes(
+        env.get_dataset()
+    )
+    assert dataset_rows_bytes(reloaded.get_eval_dataset()) == dataset_rows_bytes(
+        env.get_eval_dataset()
+    )
 
 
 def test_native_plugin_resolution_preserves_taskset_and_pure_chat_harness() -> None:

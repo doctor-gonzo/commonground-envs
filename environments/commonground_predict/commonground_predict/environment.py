@@ -29,6 +29,7 @@ from verifiers.v1.harnesses.null import NullHarness
 
 ENV_ID = "commonground-predict"
 DATA_ENV_VAR = "COMMONGROUND_DATA_PATH"
+TRAIN_DATA_ENV_VAR = "COMMONGROUND_TRAIN_DATA_PATH"
 DATA_DIR = Path(__file__).resolve().parent / "data"
 BUNDLED_EVAL_PATH = DATA_DIR / "eval_synthetic.jsonl"
 BUNDLED_TRAIN_PATH = DATA_DIR / "train_synthetic.jsonl"
@@ -230,6 +231,7 @@ def load_environment(
     data_path: str | os.PathLike[str] | None = None,
     prompt_mode: PromptMode = "full",
     split: str = "eval",
+    train_data_path: str | os.PathLike[str] | None = None,
     **kwargs: Any,
 ) -> legacy_vf.SingleTurnEnv:
     """Build the legacy adapter required by Prime Hosted Evaluations."""
@@ -237,15 +239,26 @@ def load_environment(
     # Hosted Evaluations still call the v0 factory, while native v1 discovers
     # CommonGroundPredictTaskset through __all__. Keep the two entry points real
     # and separate so neither runner receives a partial compatibility object.
-    taskset = load_taskset(
-        masked_vote_count=masked_vote_count,
-        min_cluster_count=min_cluster_count,
-        data_path=data_path,
-        prompt_mode=prompt_mode,
-        split=split,
+    def legacy_dataset(
+        path: str | os.PathLike[str] | None, selected_split: str
+    ) -> Dataset:
+        taskset = load_taskset(
+            masked_vote_count=masked_vote_count,
+            min_cluster_count=min_cluster_count,
+            data_path=path,
+            prompt_mode=prompt_mode,
+            split=selected_split,
+        )
+        return Dataset.from_list(
+            [_prediction_task_to_legacy_row(task) for task in taskset]
+        )
+
+    # Trainers read get_dataset(), so it must never return the eval rows.
+    eval_dataset = legacy_dataset(data_path, split)
+    configured_train_path = train_data_path or os.environ.get(TRAIN_DATA_ENV_VAR)
+    train_path = (
+        Path(configured_train_path) if configured_train_path else BUNDLED_TRAIN_PATH
     )
-    rows = [_prediction_task_to_legacy_row(task) for task in taskset]
-    dataset = Dataset.from_list(rows)
     parser = PredictionJsonParser()
     rubric = legacy_vf.Rubric(
         funcs=[
@@ -265,12 +278,15 @@ def load_environment(
         "masked_vote_count": masked_vote_count,
         "min_cluster_count": min_cluster_count,
         "data_path": str(resolved_path),
+        "train_data_path": str(train_path),
         "prompt_mode": prompt_mode,
         "split": split,
     }
     return legacy_vf.SingleTurnEnv(
-        dataset=dataset,
-        eval_dataset=dataset,
+        # Build train rows only when a trainer asks, so evaluations never
+        # depend on them.
+        dataset=lambda: legacy_dataset(train_path, "train"),
+        eval_dataset=eval_dataset,
         parser=parser,
         rubric=rubric,
         env_id=ENV_ID,

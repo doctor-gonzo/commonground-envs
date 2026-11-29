@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+- Train Predict's legacy adapter on the `train` split. `get_dataset()`
+  previously returned the rows selected by `split` or `data_path`, so Prime
+  trainers trained on the eval set by default. Callers that chose training
+  rows that way should now pass `train_data_path` or set
+  `COMMONGROUND_TRAIN_DATA_PATH`, as in Elicit. Eval rows, prompts, answers,
+  and scoring are unchanged.
+
 ## 0.7.1 - 2026-10-25
 
 - Supersede 0.7.0 after its Prime Hub source archives omitted root-level

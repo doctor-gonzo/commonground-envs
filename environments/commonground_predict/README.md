@@ -151,4 +151,6 @@ separate fail-closed
 Public answer keys make this useful for open training but unsuitable for a
 contamination-resistant leaderboard. Use a procedurally fresh private family
 for post-training evaluation. Native v1 and the Prime-compatible legacy adapter
-share the same data and scoring implementation.
+share the same data and scoring implementation. The legacy adapter trains on
+the `train` split (or `train_data_path` / `COMMONGROUND_TRAIN_DATA_PATH`) and
+evaluates on the selected `split` or `data_path`.
