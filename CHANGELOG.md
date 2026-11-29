@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## Unreleased
+## 0.7.2 - 2026-11-29
 
 - Train Predict's legacy adapter on the `train` split. `get_dataset()`
   previously returned the rows selected by `split` or `data_path`, so Prime
@@ -10,6 +10,14 @@ All notable changes to this project are documented in this file.
   rows that way should now pass `train_data_path` or set
   `COMMONGROUND_TRAIN_DATA_PATH`, as in Elicit. Eval rows, prompts, answers,
   and scoring are unchanged.
+- Align all four distributions and exact family pins at 0.7.2. Elicit, the
+  shared packages, corpora, prompts, raw-JSON scoring, and third-party
+  dependency versions are unchanged from 0.7.1; no new model evaluation is
+  claimed.
+- Withdraw Hub versions 0.3.0–0.5.0, 0.6.1, 0.7.0, and 0.7.1 by the owner's
+  decision, keeping 0.6.0 for the cited study and 0.7.2. Public evaluation
+  records cited in the 0.3.0–0.5.0 reports may no longer resolve to a Hub
+  version.
 
 ## 0.7.1 - 2026-10-25
 

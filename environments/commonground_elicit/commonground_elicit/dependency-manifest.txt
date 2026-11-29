@@ -1,19 +1,19 @@
 # Common Ground resolved dependency manifest
 #
-# Distribution: commonground-elicit==0.7.1
+# Distribution: commonground-elicit==0.7.2
 # Python-Requires: >=3.12,<3.13
 # Lock-File: uv.lock
-# Resolution-SHA256: 88ae5bf34237d1c96b5b1259304eaf51156e2257228103edce1ca061efadf4ee
+# Resolution-SHA256: e467f2bf575bf5f78b77d882a702913d1187b168eea76fb8af6970d5250f5210
 # uv-Version: 0.10.9
 # Generated-By: scripts/check_dependency_manifests.py
 #
 # Exact no-dev resolution for this release. Workspace members are
 # represented as immutable distribution pins; this file is provenance,
 # not a substitute for the platform-specific installation resolver.
-commonground-elicit==0.7.1
-commonground-scenarios==0.7.1
+commonground-elicit==0.7.2
+commonground-scenarios==0.7.2
     # via commonground-elicit
-commonground-score==0.7.1
+commonground-score==0.7.2
     # via commonground-elicit
 aiofiles==25.1.0 \
     --hash=sha256:a8d728f0a29de45dc521f18f07297428d56992a742f0cd2701ba86e44d23d5b2 \
