@@ -129,9 +129,10 @@ claimed. Fenced replies are now parsed: fencing made 1,358 of the 1,500
 excluded Claude Sonnet 4.5 rollouts score zero (the other 142 were provider
 refusals), but those runs have not been re-scored. Genuinely fresh transfer
 evidence is still needed
-for generalization or training claims. Historical results remain available in
-the [0.5.0 evaluation report](docs/evaluation-report-0.5.0.md) and earlier
-reports.
+for generalization or training claims. Historical results remain in the
+[0.5.0 evaluation report](docs/evaluation-report-0.5.0.md) and earlier
+reports, but their Hub versions and public evaluation records were withdrawn
+on 2026-11-29, so those links no longer resolve.
 
 ## Context Engine and human data
 

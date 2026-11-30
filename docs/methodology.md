@@ -33,6 +33,19 @@ support full, matrix-only, text-only, and deterministic shuffled-text
 ablations. These are enough to test whether text contributes beyond matrix
 completion without introducing a general modeling framework.
 
+**Addendum (2026-11-29): model-free references on the 100-row eval split.**
+
+- **Constant forecast:** agree 0.59, disagree 0.17, pass 0.24 (the split's
+  masked-label shares) scores 0.718 probability reward.
+- **Per-snapshot visible class prior:** the forecast behind the logged
+  `original_snapshot_visible_prior_brier` scores 0.7245.
+- **0.6.0 models:** the exact-artifact models scored 0.706 to 0.761, close to
+  these priors.
+- **Cluster-mate oracle:** an oracle that knows the planted clusters and uses
+  cluster-mates' votes in the same column scores 0.904. Also pooling
+  same-dimension columns identified from statement text raises it only to
+  0.905.
+
 ## Elicit scenario model
 
 Each synthetic scenario has public documents, issue-independent faction value

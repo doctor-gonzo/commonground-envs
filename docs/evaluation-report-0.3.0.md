@@ -4,6 +4,11 @@ Status: public release complete. Exact Hub artifacts, anonymous installation,
 the full model study, and all 12 version-pinned public evaluation records have
 been verified.
 
+> **Withdrawal notice (2026-11-29):** The 0.3.0 Hub versions of both
+> environments and the 12 public evaluation records below were withdrawn on
+> 2026-11-29, so their links no longer resolve. The Hub artifacts and study
+> traces are retained in the maintainer's local archive.
+
 This report records the model-free and model-evaluation evidence for the
 breaking 0.3.0 redesign. It intentionally contains no 0.2.x model scores: both
 corpora and both response contracts changed, so those runs are not comparable.
@@ -121,7 +126,8 @@ validity.
 
 The retained exact-artifact traces were published as version-pinned Prime
 Intellect evaluation records after both 0.3.0 listings passed anonymous install
-and native/legacy task-loading verification.
+and native/legacy task-loading verification. These links no longer resolve
+(withdrawn 2026-11-29).
 
 | Task | Model | Public evaluation |
 | --- | --- | --- |

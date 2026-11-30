@@ -4,6 +4,11 @@ Status: exact public Hub artifacts, shared PyPI packages, the full
 exact-artifact model study, and all 12 version-pinned public Prime evaluation
 records are complete.
 
+> **Withdrawal notice (2026-11-29):** The 0.5.0 Hub versions of both
+> environments and the 12 public evaluation records below were withdrawn on
+> 2026-11-29, so their links no longer resolve. The Hub artifacts are retained
+> in the maintainer's local archive.
+
 Version 0.5.0 is an immutable correction to Elicit 0.4.1. It replaces inferred
 contradiction links with authored relationships, replaces the issue/stance
 phrase codebook with issue-independent faction values, makes shaped Find
@@ -133,7 +138,8 @@ learning benefit or real organizational information gain.
 Each retained run was published as a version-pinned Prime evaluation and then
 read back. Every record contains the exact environment/version IDs, source
 commit, model, task mode, and 500 samples. Eleven records report zero recovered
-rollouts; Qwen Ask reports the one disclosed recovery.
+rollouts; Qwen Ask reports the one disclosed recovery. These links no longer
+resolve (withdrawn 2026-11-29).
 
 | Task | Model | Public evaluation |
 | --- | --- | --- |

@@ -6,6 +6,9 @@ The bundled 0.7 release family contains two deterministic synthetic JSONL splits
 - `eval_synthetic_heldout.jsonl`: 100 scenarios from twenty disjoint held-out
   templates.
 
+The splits also differ in shape: every train row has 3 documents and 6
+sentences, while 90 of the 100 eval rows have 5 documents and 21 sentences.
+
 All organizations, documents, factions, issues, votes, and identifiers are
 synthetic. `human_feedback` is `null`. The files contain public answer keys and
 are intended for reproducible open training and evaluation.

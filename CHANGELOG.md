@@ -15,9 +15,9 @@ All notable changes to this project are documented in this file.
   dependency versions are unchanged from 0.7.1; no new model evaluation is
   claimed.
 - Withdraw Hub versions 0.3.0–0.5.0, 0.6.1, 0.7.0, and 0.7.1 by the owner's
-  decision, keeping 0.6.0 for the cited study and 0.7.2. Public evaluation
-  records cited in the 0.3.0–0.5.0 reports may no longer resolve to a Hub
-  version.
+  decision, keeping 0.6.0 for the cited study and 0.7.2. Deleting those
+  versions also deleted their public evaluation records, so the 36 records
+  cited in the 0.3.0–0.5.0 reports no longer resolve.
 
 ## 0.7.1 - 2026-10-25
 

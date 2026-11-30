@@ -3,6 +3,11 @@
 Status: exact public Hub artifacts, anonymous installation, the full model
 study, and all 12 version-pinned public evaluation records are complete.
 
+> **Withdrawal notice (2026-11-29):** The 0.4.1 Hub versions of both
+> environments and the 12 public evaluation records below were withdrawn on
+> 2026-11-29, so their links no longer resolve. The Hub artifacts and study
+> traces are retained in the maintainer's local archive.
+
 > **Historical evidence notice (2026-08-30):** Predict 0.4.1 remains a valid
 > preliminary artifact. Elicit 0.4.1 is superseded for current benchmark use.
 > Five `regional-archives-access` rows selected an unrelated second passage for
@@ -119,6 +124,7 @@ The retained exact-artifact traces were published as version-pinned Prime
 Intellect evaluation records after both 0.4.1 listings passed anonymous wheel
 installation and native/legacy task-loading verification. Each record contains
 exactly 500 samples (100 tasks with five rollouts) and zero recovered rollouts.
+These links no longer resolve (withdrawn 2026-11-29).
 
 | Task | Model | Public evaluation |
 | --- | --- | --- |
