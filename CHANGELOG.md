@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+- Upgrade the locked msgpack (1.2.4) and opentelemetry-api (1.45.2) past
+  CVE-2026-114613 and CVE-2026-126360, and regenerate the bundled exact
+  dependency manifests. Declared dependency ranges are unchanged, and there is
+  no new Hub release.
+
 ## 0.7.2 - 2026-11-29
 
 - Train Predict's legacy adapter on the `train` split. `get_dataset()`
